@@ -1,6 +1,6 @@
 # Gears.Data.MySql
 
-MySql provider for Gears.Data, built on Entity Framework Core (`MySql.EntityFrameworkCore`, Oracle's official provider).
+MySql provider for Gears.Framework, built on Entity Framework Core (`MySql.EntityFrameworkCore`, Oracle's official provider).
 
 ## Usage
 
@@ -9,7 +9,7 @@ Derive a data source and a provider for your record interface:
 ```csharp
 public class CustomerDb : MySqlDataSource<CustomerDb, ICustomerRecord>
 {
-    public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger<CustomerDb> logger)
+    public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger logger)
         : base(settings, options, logger) { }
 }
 
@@ -31,9 +31,9 @@ services.UseMySqlDataSource<ICustomerRecord>(s => s
 services.UseMySqlDataSource<ICustomerRecord>(configuration, "Customers");
 ```
 
-`UseMySql` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging, interceptors or other `DbContextOptionsBuilder` configuration. See the Gears.Data.Core README for every setting.
+`UseMySql` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging, interceptors or other `DbContextOptionsBuilder` configuration. See the [Gears.Framework data guide](https://github.com/TernaryTech-io/Gears.Framework/blob/main/docs/gears-data.md) for every setting.
 
-`ICustomerRecord` is your record interface (extending `IRecord`). Concrete record types implementing it are discovered and mapped automatically from the `Db*` attributes in Gears.Data.Core when `AutoConfigure` is on.
+`ICustomerRecord` is your record interface (extending `IRecord`). Concrete record types implementing it are discovered and mapped automatically from the `Db*` attributes in Gears.Framework when `AutoConfigure` is on.
 
 ## Mapping
 
@@ -53,12 +53,12 @@ services.UseMySqlDataSource<ICustomerRecord>(configuration, "Customers");
 
 Owned collections get a single auto-increment key (MySql can't auto-increment EF's default composite key), and `[DbHasMany(StoreAsCollection = true)]` collections of simple values are stored as a JSON array in a text column, because the MySql provider can't read EF primitive collections back.
 
-## Part of Gears.Data
+## Part of Gears.Framework
 
-This library is one piece of [Gears.Data](https://github.com/TernaryTech-io/Gears.Data), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
+This library is one piece of [Gears.Framework](https://github.com/TernaryTech-io/Gears.Framework), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
 
-Targets `net9.0` and `net10.0`. Early and actively evolving; APIs may change.
+Targets `net10.0`. Early and actively evolving; APIs may change.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](https://github.com/TernaryTech-io/Gears.Data.MySql/blob/main/LICENSE).
